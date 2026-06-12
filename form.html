@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Killing Form</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+    padding: 0 20px 0 20px;
+    height:100vh;
+    background: linear-gradient(
+        -45deg,
+        #ff6b6b,
+        #feca57,
+        #48dbfb,
+        #1dd1a1
+    );
+    background-size: 400% 400%;
+    animation: gradientMove 8s ease infinite;
+}
+
+@keyframes gradientMove{
+    0%{
+        background-position:0% 50%;
+    }
+    50%{
+        background-position:100% 50%;
+    }
+    100%{
+        background-position:0% 50%;
+    }
+}
+}
+
+.form-box{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    width:320px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+h1{
+    text-align:center;
+    color:#097AFF;
+    font-size: 36px;
+}
+
+
+input[type="text"],
+input[type="email"],
+input[type="number"]{
+    width:100%;
+    padding:8px;
+    margin:5px 0 12px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    background-color:#B4F8FF;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    border:none;
+    background:#007BFF;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+#message{
+    margin-top:15px;
+    text-align:center;
+    color:green;
+    font-weight:bold;
+    opacity:0;
+    transform:translateY(20px);
+    transition:all 0.6s ease;
+}
+
+.show{
+    opacity:1 !important;
+    transform:translateY(0) !important;
+}
+</style>
+</head>
+<body>
+
+<div class="form-box">
+    <h1>Form To Kill</h1>
+
+    <form id="myForm">
+        <label >Target Name:</label>
+        <input type="text" placeholder="Enter target name"  required>
+
+        <label>Email:</label>
+        <input type="email" placeholder="Enter your email" required>
+
+        <label>Age:</label>
+        <input type="number" placeholder="Enter age"
+        required>
+        
+         <label>Culprit Name:</label>
+        <input type="text" placeholder="Nane of the person to make culprit" required>
+
+        <label>Target address:</label>
+        <input type="text" placeholder="Enter target address"
+        required>
+        <p><strong>Target Gender:</strong></p>
+
+
+<input type="radio" id="male" name="gender">
+<label for="sports">Male</label><br>
+
+<input type="radio" id="female" name="gender">
+<label for="music">Female</label><br>
+
+<input type="radio" id="other" name="gender">
+<label for="coading">Other</label>
+       <br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <div id="message">
+        ✔ Form Submitted Successfully!
+    </div>
+</div>
+
+<script>
+document.getElementById("myForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const msg = document.getElementById("message");
+    msg.classList.add("show");
+
+    setTimeout(() => {
+        msg.classList.remove("show");
+    }, 3000);
+});
+</script>
+
+</body>
+</html>
